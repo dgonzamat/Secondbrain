@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Infografía: Estrategias Didácticas del Mentoring | Universidad Autónoma de Chile</title>
+    <!-- Font Awesome 6 (gratuito, para iconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts para tipografía moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f7 0%, #d9e2ec 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Contenedor principal estilo infografía */
+        .infografia {
+            max-width: 1300px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* Header con logo y título */
+        .header {
+            background: #1E3A5F;
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .header-titles {
+            flex: 2;
+        }
+        .header-titles h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.3rem;
+        }
+        .header-titles p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+        .logo-universidad {
+            flex: 0 0 auto;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .logo-universidad img {
+            max-height: 65px;
+            width: auto;
+            object-fit: contain;
+        }
+        /* fallback en caso de que no se cargue la imagen */
+        .logo-placeholder {
+            font-size: 0.7rem;
+            color: #1E3A5F;
+            text-align: center;
+            background: #f0f4f9;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+        }
+        .badge-mentoring {
+            background: #FFB74D;
+            color: #1E3A5F;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Secciones generales */
+        .section {
+            padding: 2rem 2rem 1.5rem 2rem;
+            border-bottom: 1px solid #e9edf2;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1E3A5F;
+            margin-bottom: 1.8rem;
+            border-left: 6px solid #FFB74D;
+            padding-left: 1rem;
+        }
+        .section-title i {
+            font-size: 1.8rem;
+            color: #FFB74D;
+        }
+
+        /* Grid de estrategias */
+        .grid-estrategias {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        .card-estrategia {
+            background: #f8fafd;
+            border-radius: 1.2rem;
+            padding: 1.3rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+        }
+        .card-estrategia:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px -8px rgba(0,0,0,0.1);
+            border-color: #cbd5e1;
+        }
+        .icono-grande {
+            font-size: 2.5rem;
+            color: #1E3A5F;
+            margin-bottom: 0.8rem;
+        }
+        .card-estrategia h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #0f2b44;
+        }
+        .card-estrategia p {
+            font-size: 0.85rem;
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        /* Beneficios grid */
+        .grid-beneficios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .beneficio-card {
+            background: linear-gradient(135deg, #eef6ff, #ffffff);
+            border-radius: 1.2rem;
+            padding: 1.3rem;
+            text-align: center;
+            border: 1px solid #cbdff2;
+            box-shadow: 0 6px 12px -6px rgba(0,0,0,0.05);
+        }
+        .beneficio-icon {
+            font-size: 2.4rem;
+            background: #FFB74D20;
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            border-radius: 60px;
+            margin: 0 auto 0.8rem;
+            color: #E67E22;
+        }
+        .beneficio-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1E3A5F;
+        }
+        .beneficio-card p {
+            font-size: 0.85rem;
+            color: #2c3e4e;
+        }
+
+        /* Sección de conexiones (estrategia → beneficios) */
+        .conexiones {
+            background: #FEF9E6;
+        }
+        .conexion-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 1.5rem;
+            padding: 0.8rem 1.2rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid #FFB74D;
+        }
+        .estrategia-nombre {
+            flex: 1.2;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1E3A5F;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .estrategia-nombre i {
+            width: 28px;
+            font-size: 1.2rem;
+            color: #E67E22;
+        }
+        .flechas {
+            flex: 0.5;
+            text-align: center;
+            font-size: 1.4rem;
+            color: #FFB74D;
+            letter-spacing: 6px;
+        }
+        .beneficios-lista {
+            flex: 2;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .beneficio-tag {
+            background: #EFF6FF;
+            padding: 0.25rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #1E3A5F;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .beneficio-tag i {
+            font-size: 0.7rem;
+            color: #f39c12;
+        }
+
+        /* Reflexión */
+        .reflexion {
+            background: #eef2fa;
+            border-bottom: none;
+        }
+        .reflexion-contenido {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .reflexion-contenido h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1E3A5F;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .reflexion-contenido p {
+            line-height: 1.5;
+            color: #1e293b;
+            margin-bottom: 0.8rem;
+        }
+        .ejemplos {
+            background: #FFF6E5;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+        }
+        .ejemplos p {
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        /* Recursos adicionales (enlaces) */
+        .recursos {
+            background: #ffffff;
+            border-top: 1px solid #e2edf7;
+            border-bottom: 1px solid #e2edf7;
+        }
+        .links-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+        .link-card {
+            background: #F8FAFE;
+            border-radius: 1rem;
+            padding: 0.7rem 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #1E3A5F;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid #cbdff2;
+        }
+        .link-card i {
+            font-size: 1.3rem;
+            color: #E67E22;
+        }
+        .link-card:hover {
+            background: #FFB74D20;
+            transform: translateY(-2px);
+            border-color: #FFB74D;
+        }
+
+        /* Footer con curso e integrantes */
+        .footer-curso {
+            background: #1E3A5F;
+            color: #f0f6ff;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.9rem;
+        }
+        .footer-curso p {
+            margin: 0.2rem 0;
+        }
+        .integrantes {
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .small-note {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 0.3rem;
+        }
+        @media (max-width: 750px) {
+            .infografia {
+                margin: 0;
+            }
+            .section {
+                padding: 1.5rem;
+            }
+            .conexion-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .flechas {
+                text-align: left;
+                margin-left: 30px;
+            }
+            .estrategia-nombre {
+                width: 100%;
+            }
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .logo-universidad {
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="infografia">
+    <!-- Encabezado con logo Universidad Autónoma de Chile -->
+    <div class="header">
+        <div class="header-titles">
+            <h1>🎓 Estrategias Didácticas del Mentoring</h1>
+            <p>Bases de una pedagogía basada en la intersubjetividad y el acompañamiento personalizado</p>
+            <div class="badge-mentoring"><i class="fas fa-hand-sparkles"></i> Menos normado · Más humano</div>
+        </div>
+        <div class="logo-universidad">
+            <!-- Logo Universidad Autónoma de Chile: reemplazar 'logo-universidad.png' por la imagen real extraída del documento adjunto -->
+            <!-- Se ha dejado preparado para que insertes la imagen correcta. Como respaldo se muestra un texto con el nombre. -->
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80'%3E%3Crect width='200' height='80' fill='%231E3A5F'/%3E%3Ctext x='10' y='45' fill='white' font-size='12' font-family='Arial'%3ELogo UA Chile%3C/text%3E%3C/svg%3E"
+                 alt="Universidad Autónoma de Chile"
+                 style="max-height: 65px; width: auto;"
+                 onerror="this.onerror=null; this.src='https://via.placeholder.com/160x60?text=Universidad+Aut%C3%B3noma+de+Chile';">
+            <!-- IMPORTANTE: Reemplazar el src con la imagen real del archivo logo.docx. Se recomienda exportar el logo a PNG o JPG y subirlo a la misma carpeta como 'logo-ua.png' -->
+        </div>
+    </div>
+
+    <!-- SECCIÓN 1: Estrategias didácticas -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-chalkboard-user"></i>
+            <span>Estrategias didácticas del mentoring</span>
+        </div>
+        <div class="grid-estrategias">
+            <div class="card-estrategia">
+                <div class="icono-grande"><i class="fas fa-comments"></i></div>
+                <h3>Conversación reflexiva</h3>
+                <p>Diálogo abierto que estimula la autoevaluación, la metacognición y el pensamiento crítico.</p>
+            </div>
+            <div class="card-estrategia">
+                <div class="icono-grande"><i class="fas fa-chart-line"></i></div>
+                <h3>Andamiaje progresivo</h3>
+                <p>Apoyo gradual que se retira a medida que el aprendiz desarrolla autonomía real.</p>
+            </div>
+            <div class="card-estrategia">
+                <div class="icono-grande"><i class="fas fa-eye"></i></div>
+                <h3>Modelado de prácticas</h3>
+                <p>El mentor muestra con su ejemplo cómo resolver situaciones profesionales o académicas.</p>
+            </div>
+            <div class="card-estrategia">
+                <div class="icono-grande"><i class="fas fa-comment-dots"></i></div>
+                <h3>Retroalimentación situada</h3>
+                <p>Comentarios específicos basados en experiencias reales y contextos auténticos del aprendiz.</p>
+            </div>
+            <div class="card-estrategia">
+                <div class="icono-grande"><i class="fas fa-question-circle"></i></div>
+                <h3>Preguntas poderosas</h3>
+                <p>Interrogantes abiertas que desafían supuestos y amplían perspectivas para la acción.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 2: Beneficios del Mentoring en Educación -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-seedling"></i>
+            <span>Beneficios del mentoring en educación</span>
+        </div>
+        <div class="grid-beneficios">
+            <div class="beneficio-card">
+                <div class="beneficio-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Desarrollo de autonomía</h3>
+                <p>El aprendiz autorregula su aprendizaje, toma decisiones informadas y reduce la dependencia.</p>
+            </div>
+            <div class="beneficio-card">
+                <div class="beneficio-icon"><i class="fas fa-brain"></i></div>
+                <h3>Mayor retención del aprendizaje</h3>
+                <p>La guía personalizada favorece una comprensión profunda y duradera, aplicable en nuevos contextos.</p>
+            </div>
+            <div class="beneficio-card">
+                <div class="beneficio-icon"><i class="fas fa-id-card"></i></div>
+                <h3>Fortalecimiento identidad profesional</h3>
+                <p>El diálogo con un referente ayuda a construir el propio rol, valores y sentido de pertenencia.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 3: Relación Estrategias - Beneficios (flechas y conexión directa) -->
+    <div class="section conexiones">
+        <div class="section-title">
+            <i class="fas fa-link"></i>
+            <span>Conexión directa: Estrategias → Beneficios</span>
+        </div>
+        <div class="conexion-item">
+            <div class="estrategia-nombre"><i class="fas fa-comments"></i> Conversación reflexiva</div>
+            <div class="flechas">➡️ ➡️</div>
+            <div class="beneficios-lista">
+                <span class="beneficio-tag"><i class="fas fa-id-card"></i> Fortalecimiento identidad profesional</span>
+                <span class="beneficio-tag"><i class="fas fa-rocket"></i> Desarrollo de autonomía</span>
+            </div>
+        </div>
+        <div class="conexion-item">
+            <div class="estrategia-nombre"><i class="fas fa-chart-line"></i> Andamiaje progresivo</div>
+            <div class="flechas">➡️ ➡️</div>
+            <div class="beneficios-lista">
+                <span class="beneficio-tag"><i class="fas fa-rocket"></i> Desarrollo de autonomía</span>
+                <span class="beneficio-tag"><i class="fas fa-brain"></i> Mayor retención del aprendizaje</span>
+            </div>
+        </div>
+        <div class="conexion-item">
+            <div class="estrategia-nombre"><i class="fas fa-eye"></i> Modelado de prácticas</div>
+            <div class="flechas">➡️ ➡️</div>
+            <div class="beneficios-lista">
+                <span class="beneficio-tag"><i class="fas fa-brain"></i> Mayor retención del aprendizaje</span>
+                <span class="beneficio-tag"><i class="fas fa-id-card"></i> Identidad profesional</span>
+            </div>
+        </div>
+        <div class="conexion-item">
+            <div class="estrategia-nombre"><i class="fas fa-comment-dots"></i> Retroalimentación situada</div>
+            <div class="flechas">➡️ ➡️</div>
+            <div class="beneficios-lista">
+                <span class="beneficio-tag"><i class="fas fa-brain"></i> Mayor retención del aprendizaje</span>
+                <span class="beneficio-tag"><i class="fas fa-rocket"></i> Autonomía</span>
+            </div>
+        </div>
+        <div class="conexion-item">
+            <div class="estrategia-nombre"><i class="fas fa-question-circle"></i> Preguntas poderosas</div>
+            <div class="flechas">➡️ ➡️</div>
+            <div class="beneficios-lista">
+                <span class="beneficio-tag"><i class="fas fa-rocket"></i> Desarrollo de autonomía</span>
+                <span class="beneficio-tag"><i class="fas fa-id-card"></i> Identidad profesional</span>
+            </div>
+        </div>
+        <div style="margin-top: 1rem; font-size: 0.75rem; text-align: center; color: #5a6e7a;">
+            <i class="fas fa-arrow-right"></i> Cada estrategia potencia uno o varios beneficios clave, generando un círculo virtuoso en el proceso de mentoría.
+        </div>
+    </div>
+
+    <!-- SECCIÓN REFLEXIÓN + EJEMPLOS -->
+    <div class="section reflexion">
+        <div class="section-title">
+            <i class="fas fa-lightbulb"></i>
+            <span>Reflexión pedagógica: el valor de estas estrategias</span>
+        </div>
+        <div class="reflexion-contenido">
+            <h3><i class="fas fa-comment-dots"></i> Importancia en el contexto educativo</h3>
+            <p>A diferencia de la enseñanza tradicional centrada en contenidos, el mentoring opera en el terreno de la <strong>intersubjetividad</strong>. Las estrategias descritas no son recetas rígidas, sino <strong>principios flexibles</strong> que permiten adaptarse a las necesidades emocionales, cognitivas y contextuales de cada aprendiz. Al no estar estrictamente normadas, el mentor puede responder de forma auténtica, generando confianza y crecimiento mutuo.</p>
+            <div class="ejemplos">
+                <p><i class="fas fa-chalkboard"></i> <strong>Ejemplos concretos que mejoran la experiencia de aprendizaje:</strong></p>
+                <p>📘 <strong>Docente novato</strong> → Mediante <strong>modelado de prácticas</strong>, observa cómo manejar un aula compleja; luego recibe <strong>retroalimentación situada</strong> y reduce su ansiedad, mejorando su desempeño real.</p>
+                <p>🎓 <strong>Estudiante universitario</strong> → A través de <strong>preguntas poderosas</strong> (“¿Qué otra forma podrías abordar este problema?”) desarrolla pensamiento crítico y confianza para resolver problemas nuevos sin depender del mentor.</p>
+                <p>🧗 <strong>Aprendiz con baja autoeficacia</strong> → Vive un <strong>andamiaje progresivo</strong>: el mentor ofrece mucho apoyo al inicio y lo retira gradualmente, hasta que el aprendiz lidera su propio proyecto con autonomía plena.</p>
+                <p>💬 <strong>Conversación reflexiva</strong> ayuda a construir la identidad profesional: un futuro docente descubre su estilo propio al dialogar sobre dilemas éticos reales.</p>
+            </div>
+            <p style="margin-top: 1rem; font-style: italic; border-left: 3px solid #FFB74D; padding-left: 1rem;">Estas estrategias no enseñan "qué pensar", sino "cómo pensar y actuar" en contextos reales. Por eso constituyen la base de una pedagogía del mentoring auténtica y transformadora.</p>
+        </div>
+    </div>
+
+    <!-- SECCIÓN RECURSOS ADICIONALES (ENLACES) -->
+    <div class="section recursos">
+        <div class="section-title">
+            <i class="fas fa-external-link-alt"></i>
+            <span>Recursos y fuentes recomendadas</span>
+        </div>
+        <div class="links-container">
+            <a href="https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0718-07052012000100004" target="_blank" class="link-card" rel="noopener noreferrer">
+                <i class="fas fa-book-open"></i> Mentoría en educación superior (SciELO)
+            </a>
+            <a href="https://www.eduteka.org/articulos/Mentoria-Educativa" target="_blank" class="link-card" rel="noopener noreferrer">
+                <i class="fas fa-graduation-cap"></i> Mentoring educativo - Eduteka
+            </a>
+            <a href="https://www.mentoring-club.com/recursos/estrategias-didacticas-mentoring" target="_blank" class="link-card" rel="noopener noreferrer">
+                <i class="fas fa-chalkboard"></i> Estrategias didácticas (Mentoring Club)
+            </a>
+            <a href="https://unesdoc.unesco.org/ark:/48223/pf0000382543_spa" target="_blank" class="link-card" rel="noopener noreferrer">
+                <i class="fas fa-unesco"></i> UNESCO: Mentoría docente
+            </a>
+        </div>
+        <p style="text-align: center; font-size: 0.7rem; margin-top: 1rem; color: #4b6a8b;"><i class="fas fa-info-circle"></i> Enlaces externos actualizados a febrero 2026. Referencias sobre prácticas dialógicas y acompañamiento.</p>
+    </div>
+
+    <!-- FOOTER: CURSO Y NOMBRES INTEGRANTES -->
+    <div class="footer-curso">
+        <p><strong>Curso:</strong> Mentoring y Aprendizaje</p>
+        <p class="integrantes"><i class="fas fa-users"></i> Integrantes: Carolina Zúñiga Fernández y René Tapia Covabarrubias</p>
+        <p class="small-note">Universidad Autónoma de Chile · Infografía pedagógica sobre estrategias didácticas del mentoring</p>
+    </div>
+</div>
+</body>
+</html>
